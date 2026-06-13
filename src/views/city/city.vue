@@ -20,7 +20,6 @@
 
     <div class="content">
 <!--      <city-group :group-data="currentGroup"></city-group>-->
-
       <template v-for="(value, key, index) in allCities" :key="index">
         <city-group v-show="tabActive === key" :group-data="value"></city-group>
       </template>

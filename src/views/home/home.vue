@@ -1,5 +1,5 @@
 <template>
-  <div class="home">
+  <div class="home" ref="homeRef">
     <home-nav-bar></home-nav-bar>
     <div class="banner"><img src="@/assets/img/home/banner.webp" alt=""></div>
     <home-search-box></home-search-box>
@@ -10,9 +10,11 @@
     <home-content></home-content>
   </div>
 </template>
-
+<script>
+export default { name: "home" }
+</script>
 <script setup>
-import {watch, ref, computed} from "vue";
+import {watch, ref, computed, onActivated} from "vue";
 import HomeNavBar from "@/views/home/cpns/home-nav-bar.vue";
 import HomeSearchBox from "@/views/home/cpns/home-search-box.vue";
 import useHomeStore from "@/stores/modules/home.js";
@@ -50,7 +52,9 @@ homeStore.fetchHouseListData()
 // useScroll(() => {
 //   homeStore.fetchHouseListData()
 // })
-const { isReachBottom, scrollTop } = useScroll()
+
+const homeRef = ref()
+const { isReachBottom, scrollTop } = useScroll(homeRef)
 watch(isReachBottom, (newValue) => {
   if (newValue){
     homeStore.fetchHouseListData().then(() => {
@@ -69,6 +73,13 @@ const isShowSearchBar = computed(() => {
   return scrollTop.value >= 350
 })
 
+// 跳转回home时保留原来的位置
+onActivated(() => {
+  homeRef.value?.scrollTo({
+    top: scrollTop.value
+  })
+})
+
 </script>
 
 <style lang="less" scoped>
@@ -79,6 +90,11 @@ const isShowSearchBar = computed(() => {
 }
 
 .home{
+  padding-bottom: 60px;
+  height: 100vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+
   button{
     width: 50px;
     height: 100px;

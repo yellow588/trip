@@ -117,8 +117,10 @@ const searchBtnClick = () => {
   router.push({
     path: "/search",
     query: {
-      startDate: startDate.value,
-      endDate: endDate.value,
+      // startDate: startDate.value,
+      startDate: startDateStr.value,
+      // endDate: endDate.value,
+      endDate: endDateStr.value,
       currentCity: currentCity.value.cityName
     }
   })
