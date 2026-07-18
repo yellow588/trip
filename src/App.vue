@@ -9,7 +9,7 @@
       </keep-alive>
     </router-view>
 <!--    <tab-bar v-if="!route.meta.hideTabBar"></tab-bar>-->
-    <tab-bar v-if="!route.meta.hideTabBar"></tab-bar>
+    <tab-bar v-show="!route.meta.hideTabBar"></tab-bar>
     <loading></loading>
   </div>
 </template>
